@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.1 (Python 3.13.9 on win32)" generated="2026-02-24T15:00:29.001580" rpa="false" schemaversion="5">
+<suite id="s1" name="Login Tests" source="C:\Users\mohit\PycharmProjects\HybridFramework\Tests\login_tests.robot">
+<kw name="Open Application" owner="browser_setup" type="SETUP">
+<kw name="Set Variable If" owner="BuiltIn">
+<msg time="2026-02-24T15:00:29.336522" level="INFO">${URL} = https://practicetestautomation.com/practice-test-login/</msg>
+<var>${URL}</var>
+<arg>'${Env}'=='DEV'</arg>
+<arg>${dev_url}</arg>
+<arg>'${Env}'</arg>
+<arg>==</arg>
+<arg>'QA'</arg>
+<arg>${qa_url}</arg>
+<arg>${prod_url}</arg>
+<doc>Sets variable based on the given condition.</doc>
+<status status="PASS" start="2026-02-24T15:00:29.336040" elapsed="0.000534"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-02-24T15:00:29.336824" level="INFO">Opening browser 'chrome' to base url 'https://practicetestautomation.com/practice-test-login/'.</msg>
+<arg>${URL}</arg>
+<arg>${browser}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-02-24T15:00:29.336689" elapsed="1.446813"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-02-24T15:00:30.783660" elapsed="1.252796"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>id=username</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-02-24T15:00:32.036613" elapsed="0.008163"/>
+</kw>
+<kw name="Set Screenshot Directory" owner="SeleniumLibrary">
+<arg>C:/Users/mohit/PycharmProjects/HybridFramework/Reports/screenshots</arg>
+<doc>Sets the directory for captured screenshots.</doc>
+<status status="PASS" start="2026-02-24T15:00:32.044896" elapsed="0.000140"/>
+</kw>
+<kw name="Register Keyword To Run On Failure" owner="SeleniumLibrary">
+<msg time="2026-02-24T15:00:32.045169" level="INFO">Capture Page Screenshot will be run on failure.</msg>
+<arg>Capture Page Screenshot</arg>
+<doc>Sets the keyword to execute, when a SeleniumLibrary keyword fails.</doc>
+<status status="PASS" start="2026-02-24T15:00:32.045105" elapsed="0.000089"/>
+</kw>
+<status status="PASS" start="2026-02-24T15:00:29.335653" elapsed="2.709584"/>
+</kw>
+<test id="s1-t1" name="Login Test" line="15">
+<kw name="Login Test Template">
+<kw name="Login To Application" owner="login_keywords">
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${Username_field}</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-02-24T15:00:32.047248" elapsed="0.003705"/>
+</kw>
+<kw name="Enter Username" owner="login_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-02-24T15:00:32.051352" level="INFO">Typing text 'student' into text field 'id=username'.</msg>
+<arg>id=username</arg>
+<arg>${Username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-24T15:00:32.051244" elapsed="0.039823"/>
+</kw>
+<arg>${Username}</arg>
+<status status="PASS" start="2026-02-24T15:00:32.051072" elapsed="0.040077"/>
+</kw>
+<kw name="Enter Password" owner="login_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-02-24T15:00:32.092007" level="INFO">Typing text 'Dorle' into text field 'id=password'.</msg>
+<arg>id=password</arg>
+<arg>${Password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-24T15:00:32.091463" elapsed="0.031368"/>
+</kw>
+<arg>${Password}</arg>
+<status status="PASS" start="2026-02-24T15:00:32.091264" elapsed="0.031640"/>
+</kw>
+<kw name="Click Login Button" owner="login_page">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-02-24T15:00:32.123270" level="INFO">Clicking element 'id=submit'.</msg>
+<arg>${Login_button}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-24T15:00:32.123160" elapsed="0.025819"/>
+</kw>
+<status status="PASS" start="2026-02-24T15:00:32.123009" elapsed="0.026078"/>
+</kw>
+<arg>${Username}</arg>
+<arg>${Password}</arg>
+<status status="PASS" start="2026-02-24T15:00:32.046230" elapsed="0.102913"/>
+</kw>
+<kw name="Verify Login Result" owner="login_keywords">
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>${Expected}</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-02-24T15:00:32.149588" elapsed="0.005967"/>
+</kw>
+<arg>${Expected}</arg>
+<status status="PASS" start="2026-02-24T15:00:32.149308" elapsed="0.006317"/>
+</kw>
+<if>
+<branch type="IF" condition="$Expected=='Logged In Successfully'">
+<kw name="Logout If Logged In" owner="home_keywords">
+<status status="NOT RUN" start="2026-02-24T15:00:32.155900" elapsed="0.000019"/>
+</kw>
+<status status="NOT RUN" start="2026-02-24T15:00:32.155693" elapsed="0.000243"/>
+</branch>
+<status status="PASS" start="2026-02-24T15:00:32.155671" elapsed="0.000290"/>
+</if>
+<arg>Username=student</arg>
+<arg>Password=Dorle</arg>
+<arg>Expected=invalid</arg>
+<status status="PASS" start="2026-02-24T15:00:32.046041" elapsed="0.109948"/>
+</kw>
+<status status="PASS" start="2026-02-24T15:00:32.045285" elapsed="0.110903"/>
+</test>
+<test id="s1-t2" name="Login Test" line="15">
+<kw name="Login Test Template">
+<kw name="Login To Application" owner="login_keywords">
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${Username_field}</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-02-24T15:00:32.157368" elapsed="0.003231"/>
+</kw>
+<kw name="Enter Username" owner="login_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-02-24T15:00:32.160961" level="INFO">Typing text 'mohit' into text field 'id=username'.</msg>
+<arg>id=username</arg>
+<arg>${Username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-24T15:00:32.160857" elapsed="0.029568"/>
+</kw>
+<arg>${Username}</arg>
+<status status="PASS" start="2026-02-24T15:00:32.160697" elapsed="0.029802"/>
+</kw>
+<kw name="Enter Password" owner="login_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-02-24T15:00:32.190964" level="INFO">Typing text 'Password123' into text field 'id=password'.</msg>
+<arg>id=password</arg>
+<arg>${Password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-24T15:00:32.190848" elapsed="0.027291"/>
+</kw>
+<arg>${Password}</arg>
+<status status="PASS" start="2026-02-24T15:00:32.190648" elapsed="0.027561"/>
+</kw>
+<kw name="Click Login Button" owner="login_page">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-02-24T15:00:32.218577" level="INFO">Clicking element 'id=submit'.</msg>
+<arg>${Login_button}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-24T15:00:32.218469" elapsed="0.020297"/>
+</kw>
+<status status="PASS" start="2026-02-24T15:00:32.218318" elapsed="0.020516"/>
+</kw>
+<arg>${Username}</arg>
+<arg>${Password}</arg>
+<status status="PASS" start="2026-02-24T15:00:32.157220" elapsed="0.081645"/>
+</kw>
+<kw name="Verify Login Result" owner="login_keywords">
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>${Expected}</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-02-24T15:00:32.239144" elapsed="0.003713"/>
+</kw>
+<arg>${Expected}</arg>
+<status status="PASS" start="2026-02-24T15:00:32.238973" elapsed="0.003947"/>
+</kw>
+<if>
+<branch type="IF" condition="$Expected=='Logged In Successfully'">
+<kw name="Logout If Logged In" owner="home_keywords">
+<status status="NOT RUN" start="2026-02-24T15:00:32.243508" elapsed="0.000046"/>
+</kw>
+<status status="NOT RUN" start="2026-02-24T15:00:32.242984" elapsed="0.000702"/>
+</branch>
+<status status="PASS" start="2026-02-24T15:00:32.242966" elapsed="0.000754"/>
+</if>
+<arg>Username=mohit</arg>
+<arg>Password=Password123</arg>
+<arg>Expected=invalid</arg>
+<status status="PASS" start="2026-02-24T15:00:32.157048" elapsed="0.086711"/>
+</kw>
+<status status="PASS" start="2026-02-24T15:00:32.156409" elapsed="0.087538"/>
+</test>
+<test id="s1-t3" name="Login Test" line="15">
+<kw name="Login Test Template">
+<kw name="Login To Application" owner="login_keywords">
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${Username_field}</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-02-24T15:00:32.245169" elapsed="0.002698"/>
+</kw>
+<kw name="Enter Username" owner="login_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-02-24T15:00:32.248233" level="INFO">Typing text 'student' into text field 'id=username'.</msg>
+<arg>id=username</arg>
+<arg>${Username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-24T15:00:32.248128" elapsed="0.060833"/>
+</kw>
+<arg>${Username}</arg>
+<status status="PASS" start="2026-02-24T15:00:32.247970" elapsed="0.061065"/>
+</kw>
+<kw name="Enter Password" owner="login_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-02-24T15:00:32.309493" level="INFO">Typing text 'Password123' into text field 'id=password'.</msg>
+<arg>id=password</arg>
+<arg>${Password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-24T15:00:32.309372" elapsed="0.027776"/>
+</kw>
+<arg>${Password}</arg>
+<status status="PASS" start="2026-02-24T15:00:32.309145" elapsed="0.028076"/>
+</kw>
+<kw name="Click Login Button" owner="login_page">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-02-24T15:00:32.337584" level="INFO">Clicking element 'id=submit'.</msg>
+<arg>${Login_button}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-24T15:00:32.337476" elapsed="0.696726"/>
+</kw>
+<status status="PASS" start="2026-02-24T15:00:32.337329" elapsed="0.696946"/>
+</kw>
+<arg>${Username}</arg>
+<arg>${Password}</arg>
+<status status="PASS" start="2026-02-24T15:00:32.245016" elapsed="0.789290"/>
+</kw>
+<kw name="Verify Login Result" owner="login_keywords">
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>${Expected}</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-02-24T15:00:33.034675" elapsed="0.005528"/>
+</kw>
+<arg>${Expected}</arg>
+<status status="PASS" start="2026-02-24T15:00:33.034415" elapsed="0.005847"/>
+</kw>
+<if>
+<branch type="IF" condition="$Expected=='Logged In Successfully'">
+<kw name="Logout If Logged In" owner="home_keywords">
+<kw name="Click Logout" owner="home_page">
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${Logout_link}</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-02-24T15:00:33.040731" elapsed="0.004403"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-02-24T15:00:33.045353" level="INFO">Clicking element 'xpath=//a[normalize-space()='Log out']'.</msg>
+<arg>${Logout_link}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-24T15:00:33.045234" elapsed="0.355032"/>
+</kw>
+<status status="PASS" start="2026-02-24T15:00:33.040616" elapsed="0.359719"/>
+</kw>
+<status status="PASS" start="2026-02-24T15:00:33.040471" elapsed="0.359893"/>
+</kw>
+<status status="PASS" start="2026-02-24T15:00:33.040315" elapsed="0.360077"/>
+</branch>
+<status status="PASS" start="2026-02-24T15:00:33.040299" elapsed="0.360123"/>
+</if>
+<arg>Username=student</arg>
+<arg>Password=Password123</arg>
+<arg>Expected=Logged In Successfully</arg>
+<status status="PASS" start="2026-02-24T15:00:32.244846" elapsed="1.155600"/>
+</kw>
+<status status="PASS" start="2026-02-24T15:00:32.244211" elapsed="1.156394"/>
+</test>
+<test id="s1-t4" name="Login Test" line="15">
+<kw name="Login Test Template">
+<kw name="Login To Application" owner="login_keywords">
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${Username_field}</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-02-24T15:00:33.401727" elapsed="0.003083"/>
+</kw>
+<kw name="Enter Username" owner="login_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-02-24T15:00:33.405200" level="INFO">Typing text 'wrong' into text field 'id=username'.</msg>
+<arg>id=username</arg>
+<arg>${Username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-24T15:00:33.405090" elapsed="0.030373"/>
+</kw>
+<arg>${Username}</arg>
+<status status="PASS" start="2026-02-24T15:00:33.404930" elapsed="0.030601"/>
+</kw>
+<kw name="Enter Password" owner="login_page">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-02-24T15:00:33.435954" level="INFO">Typing text 'empty' into text field 'id=password'.</msg>
+<arg>id=password</arg>
+<arg>${Password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-24T15:00:33.435844" elapsed="0.026758"/>
+</kw>
+<arg>${Password}</arg>
+<status status="PASS" start="2026-02-24T15:00:33.435662" elapsed="0.027012"/>
+</kw>
+<kw name="Click Login Button" owner="login_page">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-02-24T15:00:33.463206" level="INFO">Clicking element 'id=submit'.</msg>
+<arg>${Login_button}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-24T15:00:33.463058" elapsed="0.021417"/>
+</kw>
+<status status="PASS" start="2026-02-24T15:00:33.462782" elapsed="0.021765"/>
+</kw>
+<arg>${Username}</arg>
+<arg>${Password}</arg>
+<status status="PASS" start="2026-02-24T15:00:33.401575" elapsed="0.083003"/>
+</kw>
+<kw name="Verify Login Result" owner="login_keywords">
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>${Expected}</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-02-24T15:00:33.484853" elapsed="0.004397"/>
+</kw>
+<arg>${Expected}</arg>
+<status status="PASS" start="2026-02-24T15:00:33.484682" elapsed="0.004635"/>
+</kw>
+<if>
+<branch type="IF" condition="$Expected=='Logged In Successfully'">
+<kw name="Logout If Logged In" owner="home_keywords">
+<status status="NOT RUN" start="2026-02-24T15:00:33.489723" elapsed="0.000038"/>
+</kw>
+<status status="NOT RUN" start="2026-02-24T15:00:33.489374" elapsed="0.000422"/>
+</branch>
+<status status="PASS" start="2026-02-24T15:00:33.489357" elapsed="0.000477"/>
+</if>
+<arg>Username=wrong</arg>
+<arg>Password=empty</arg>
+<arg>Expected=invalid</arg>
+<status status="PASS" start="2026-02-24T15:00:33.401401" elapsed="0.088480"/>
+</kw>
+<status status="PASS" start="2026-02-24T15:00:33.400784" elapsed="0.089784"/>
+</test>
+<kw name="Close Application" owner="browser_setup" type="TEARDOWN">
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-02-24T15:00:33.491444" elapsed="2.080131"/>
+</kw>
+<status status="PASS" start="2026-02-24T15:00:33.491289" elapsed="2.080362"/>
+</kw>
+<status status="PASS" start="2026-02-24T15:00:29.002290" elapsed="6.569385"/>
+</suite>
+<statistics>
+<total>
+<stat pass="4" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Login Tests" id="s1" pass="4" fail="0" skip="0">Login Tests</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2026-02-24T15:00:32.156486" level="WARN">Multiple tests with name 'Login Test' executed in suite 'Login Tests'.</msg>
+<msg time="2026-02-24T15:00:32.244239" level="WARN">Multiple tests with name 'Login Test' executed in suite 'Login Tests'.</msg>
+<msg time="2026-02-24T15:00:33.400807" level="WARN">Multiple tests with name 'Login Test' executed in suite 'Login Tests'.</msg>
+</errors>
+</robot>
